@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Questionnaire – Mieux connaître Évelyne</title>
+  <meta name="description" content="Petit jeu-questionnaire pour mieux connaître Évelyne (édition cadeaux intelligents)." />
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#101b3a;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --muted2: rgba(255,255,255,.58);
+      --stroke: rgba(255,255,255,.14);
+      --stroke2: rgba(255,255,255,.22);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 20px;
+      --radius2: 14px;
+      --good:#8ef0c5;
+      --warn:#ffd79a;
+      --accent:#a78bfa;
+      --accent2:#60a5fa;
+      --accent3:#34d399;
+      --danger:#fb7185;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(167,139,250,.35), transparent 55%),
+        radial-gradient(900px 600px at 85% 25%, rgba(96,165,250,.30), transparent 55%),
+        radial-gradient(900px 600px at 50% 85%, rgba(52,211,153,.18), transparent 50%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:28px 18px 46px;
+      position:relative;
+    }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border:1px solid var(--stroke);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border-radius:999px;
+      width:max-content;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(167,139,250,.12);
+    }
+
+    h1{
+      font-size: clamp(24px, 3.4vw, 40px);
+      line-height:1.08;
+      margin: 2px 0 0;
+      letter-spacing:-.02em;
+    }
+
+    .sub{
+      color:var(--muted);
+      font-size: 14.5px;
+      line-height:1.45;
+      max-width: 62ch;
+    }
+
+    .topActions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      margin-top:4px;
+    }
+
+    button, .btn{
+      border:1px solid var(--stroke);
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+      font-weight:600;
+      letter-spacing:.01em;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+      backdrop-filter: blur(10px);
+    }
+    button:hover, .btn:hover{ border-color: var(--stroke2); transform: translateY(-1px); }
+    button:active, .btn:active{ transform: translateY(0px) scale(.99); }
+    button.primary{
+      border-color: rgba(167,139,250,.45);
+      background: linear-gradient(180deg, rgba(167,139,250,.25), rgba(96,165,250,.12));
+    }
+    button.ghost{
+      background: transparent;
+    }
+    button.danger{
+      border-color: rgba(251,113,133,.45);
+      background: linear-gradient(180deg, rgba(251,113,133,.18), rgba(255,255,255,.04));
+    }
+    button:disabled{ opacity:.55; cursor:not-allowed; transform:none; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:16px;
+      align-items:start;
+      margin-top:14px;
+    }
+
+    @media (max-width: 860px){
+      .grid{ grid-template-columns:1fr; }
+      header{ flex-direction:column; }
+      .topActions{ justify-content:flex-start; }
+    }
+
+    .card{
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+
+    .cardHead{
+      padding:16px 16px 14px;
+      border-bottom:1px solid rgba(255,255,255,.09);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), transparent);
+    }
+
+    .pill{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size:12.5px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .progressWrap{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 200px;
+      justify-content:flex-end;
+    }
+
+    .progress{
+      width: 140px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+      border-radius:999px;
+      transition: width .3s ease;
+    }
+
+    .stage{
+      padding:16px;
+    }
+
+    .qTitle{
+      font-size: 18px;
+      margin: 0 0 6px;
+      letter-spacing:-.01em;
+    }
+    .qHelp{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size: 13.8px;
+      line-height:1.45;
+    }
+
+    .options{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin: 12px 0 2px;
+    }
+
+    .chip{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      padding:10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+      font-weight:600;
+      color: var(--text);
+      font-size: 13.5px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .chip:hover{ border-color: var(--stroke2); transform: translateY(-1px); }
+    .chip.selected{
+      border-color: rgba(167,139,250,.55);
+      background: linear-gradient(180deg, rgba(167,139,250,.18), rgba(96,165,250,.08));
+    }
+
+    .input, textarea{
+      width:100%;
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      padding:12px 12px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      outline:none;
+      transition: border-color .2s ease;
+    }
+    .input:focus, textarea:focus{
+      border-color: rgba(167,139,250,.55);
+    }
+    textarea{ min-height: 110px; resize: vertical; }
+
+    .nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-top: 16px;
+      flex-wrap:wrap;
+    }
+
+    .hint{
+      color: var(--muted2);
+      font-size: 12.5px;
+    }
+
+    /* Sidebar */
+    .side{
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .miniCard{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      border-radius: var(--radius2);
+      padding:12px;
+    }
+    .miniTitle{
+      margin:0 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight:700;
+      letter-spacing:.02em;
+      text-transform: uppercase;
+    }
+    .miniBody{
+      margin:0;
+      font-size: 13.8px;
+      line-height:1.42;
+      color: var(--text);
+    }
+
+    .list{
+      margin:0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.6px;
+      line-height:1.5;
+    }
+    .list li{ margin:4px 0; }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.16);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      font-weight:600;
+      font-size: 13.5px;
+      max-width: 92vw;
+      text-align:center;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .footerNote{
+      margin-top:14px;
+      color: var(--muted2);
+      font-size: 12.5px;
+      line-height:1.45;
+    }
+
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      padding:2px 6px;
+      border-radius: 7px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+    }
+
+    /* Result */
+    .resultBox{
+      display:none;
+      padding:16px;
+    }
+    .resultGrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    .resultArea{
+      width:100%;
+      min-height: 240px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,.10);
+      margin: 10px 0;
+    }
+
+    .small{
+      font-size:12.8px;
+      color:var(--muted2);
+      margin:0;
+      line-height:1.45;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="badge">
+          <span class="dot"></span>
+          <span><strong>Jeu-questionnaire</strong> • “édition cadeaux intelligents”</span>
+        </div>
+        <h1>Mieux connaître Évelyne (42)</h1>
+        <p class="sub">
+          Petit jeu rapide (10 questions) pour savoir quoi lui offrir sans te tromper.
+          Zéro piège. Juste du concret. Et oui, ça va te sauver des “euuuh… je sais pas” 😄
+        </p>
+      </div>
+
+      <div class="topActions">
+        <button class="ghost" id="btnLoadDemo" title="Préremplir un exemple">
+          ✨ Exemple
+        </button>
+        <button class="danger" id="btnReset" title="Effacer toutes les réponses">
+          ♻️ Reset
+        </button>
+        <button class="primary" id="btnJumpResult" title="Aller au résumé (si complété)">
+          ✅ Résumé
+        </button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Main card -->
+      <section class="card" aria-live="polite">
+        <div class="cardHead">
+          <div class="pill" id="pillStep">Question <strong>1</strong> / 10</div>
+          <div class="progressWrap">
+            <span class="pill" id="pillScore">0 / 10 répondu</span>
+            <div class="progress" aria-label="Progression">
+              <div class="bar" id="bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <!-- Question UI injected here -->
+        </div>
+
+        <div class="resultBox" id="resultBox">
+          <div class="resultGrid">
+            <div>
+              <h2 class="qTitle" style="margin-top:0;">Résumé prêt à copier</h2>
+              <p class="qHelp">Tu peux copier-coller ça dans tes notes (ou te l’envoyer à toi-même). Rien n’est transmis nulle part.</p>
+            </div>
+
+            <textarea class="input resultArea" id="resultArea" readonly></textarea>
+
+            <div class="row">
+              <button class="ghost" id="btnBackToQuiz">⬅️ Retour au quiz</button>
+              <button class="primary" id="btnCopy">📋 Copier</button>
+              <button id="btnDownload" class="ghost">⬇️ Télécharger .txt</button>
+            </div>
+
+            <div class="divider"></div>
+            <p class="small">
+              Astuce: refais le jeu dans 2-3 semaines. Les goûts changent moins que les humeurs, mais ils changent quand même 😏
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar -->
+      <aside class="card">
+        <div class="side">
+          <div class="miniCard">
+            <p class="miniTitle">Mode d’emploi</p>
+            <p class="miniBody">
+              Réponds comme un jeu. Tu peux aussi lui faire répondre directement sur ton téléphone.
+            </p>
+            <p class="footerNote">
+              Raccourcis clavier: <span class="kbd">←</span> précédente • <span class="kbd">→</span> suivante • <span class="kbd">Entrée</span> valider
+            </p>
+          </div>
+
+          <div class="miniCard">
+            <p class="miniTitle">But</p>
+            <ul class="list">
+              <li>Décoder fleurs, couleurs, bijoux, parfums</li>
+              <li>Comprendre “type de cadeau” préféré</li>
+              <li>Avoir une question bonus qui donne du lourd</li>
+            </ul>
+          </div>
+
+          <div class="miniCard">
+            <p class="miniTitle">Conseil</p>
+            <p class="miniBody">
+              Si elle hésite, propose “Top 2”. C’est souvent plus vrai que “un seul choix”.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copié ✅</div>
+
+  <script>
+    // --- Questionnaire data ---
+    const QUESTIONS = [
+      {
+        id: "fleurs",
+        title: "Fleurs 🌸",
+        help: "Quand tu reçois des fleurs, tu préfères quoi?",
+        type: "single",
+        options: ["Roses", "Tulipes", "Fleurs sauvages", "Plantes (vivantes, qui durent)", "Surprise totale, tant que c’est beau"]
+      },
+      {
+        id: "couleurs",
+        title: "Couleurs favorites 🎨",
+        help: "Choisis tes 2 couleurs (ou plus si t’es rebelle).",
+        type: "multi",
+        limitHint: "Astuce: Top 2 idéal.",
+        options: ["Noir", "Blanc / crème", "Rouge / bourgogne", "Rose", "Vert", "Bleu", "Tons neutres / terre"]
+      },
+      {
+        id: "metal",
+        title: "Bijoux – le métal 💍",
+        help: "Tu es plus quel métal?",
+        type: "single",
+        options: ["Or jaune", "Or blanc", "Argent", "Mélange (si c’est bien fait)", "Pas très bijoux en général"]
+      },
+      {
+        id: "styleBijoux",
+        title: "Bijoux – le style ✨",
+        help: "Quand tu portes un bijou, tu le veux comment?",
+        type: "single",
+        options: ["Discret et délicat", "Classique et élégant", "Moderne / minimaliste", "Audacieux / qui se remarque", "Symbolique (avec une signification)"]
+      },
+      {
+        id: "typeBijou",
+        title: "Bijoux – type préféré",
+        help: "Si tu devais en choisir un seul :",
+        type: "single",
+        options: ["Chaîne / collier", "Bracelet", "Bague", "Boucles d’oreilles"]
+      },
+      {
+        id: "cadeauType",
+        title: "Cadeaux en général 🎁",
+        help: "Ce qui te touche le plus, c’est quoi?",
+        type: "single",
+        options: ["Un objet beau", "Une expérience (resto, voyage, activité)", "Pratique mais stylé", "Très personnel / symbolique", "Une surprise inattendue"]
+      },
+      {
+        id: "ambiance",
+        title: "Ambiance préférée 💫",
+        help: "Pour un cadeau ou un moment spécial, tu préfères quelle vibe?",
+        type: "single",
+        options: ["Simple et spontané", "Chic et soigné", "Romantique et doux", "Fun et léger", "Intense et marquant"]
+      },
+      {
+        id: "parfum",
+        title: "Parfum 🌿",
+        help: "Les odeurs que tu aimes le plus :",
+        type: "single",
+        options: ["Florales", "Vanillées / sucrées", "Boisées", "Fraîches / propres", "Je suis très difficile avec les parfums 😅"]
+      },
+      {
+        id: "petitsPlaisirs",
+        title: "Petits plaisirs du quotidien ☕",
+        help: "Un cadeau “juste comme ça” qui te ferait sourire :",
+        type: "multi",
+        limitHint: "Choisis ce qui te fait vraiment plaisir.",
+        options: ["Café / thé spécial", "Bougie", "Livre", "Chocolat / gourmandise", "Mot écrit / attention personnalisée", "Massage / spa", "Petit souper maison"]
+      },
+      {
+        id: "bonus",
+        title: "Question bonus (la plus importante) 😉",
+        help: "Quel est le plus beau cadeau que tu aies déjà reçu… et pourquoi?",
+        type: "text",
+        placeholder: "Ex: Un cadeau qui avait une signification, un moment, une attention…"
+      }
+    ];
+
+    // --- State ---
+    let step = 0;
+    const answers = {}; // id -> string | array | text
+    const stage = document.getElementById("stage");
+    const pillStep = document.getElementById("pillStep");
+    const pillScore = document.getElementById("pillScore");
+    const bar = document.getElementById("bar");
+
+    const resultBox = document.getElementById("resultBox");
+    const resultArea = document.getElementById("resultArea");
+
+    const toast = document.getElementById("toast");
+
+    const btnReset = document.getElementById("btnReset");
+    const btnLoadDemo = document.getElementById("btnLoadDemo");
+    const btnJumpResult = document.getElementById("btnJumpResult");
+    const btnCopy = document.getElementById("btnCopy");
+    const btnDownload = document.getElementById("btnDownload");
+    const btnBackToQuiz = document.getElementById("btnBackToQuiz");
+
+    function answeredCount(){
+      return QUESTIONS.reduce((n,q)=>{
+        const v = answers[q.id];
+        if(q.type === "text") return n + (v && String(v).trim().length ? 1 : 0);
+        if(q.type === "multi") return n + (Array.isArray(v) && v.length ? 1 : 0);
+        return n + (v ? 1 : 0);
+      },0);
+    }
+
+    function updateTop(){
+      const total = QUESTIONS.length;
+      const count = answeredCount();
+      pillStep.innerHTML = `Question <strong>${step+1}</strong> / ${total}`;
+      pillScore.textContent = `${count} / ${total} répondu`;
+      bar.style.width = `${Math.round((count/total)*100)}%`;
+      btnJumpResult.disabled = count !== total;
+    }
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(()=> toast.classList.remove("show"), 1200);
+    }
+
+    function render(){
+      updateTop();
+      resultBox.style.display = "none";
+      stage.style.display = "block";
+
+      const q = QUESTIONS[step];
+      const value = answers[q.id];
+
+      const wrap = document.createElement("div");
+
+      const title = document.createElement("h2");
+      title.className = "qTitle";
+      title.textContent = q.title;
+
+      const help = document.createElement("p");
+      help.className = "qHelp";
+      help.textContent = q.help;
+
+      wrap.appendChild(title);
+      wrap.appendChild(help);
+
+      if(q.type === "single" || q.type === "multi"){
+        const opts = document.createElement("div");
+        opts.className = "options";
+
+        q.options.forEach(opt=>{
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip";
+
+          const selected = (q.type === "single")
+            ? value === opt
+            : (Array.isArray(value) && value.includes(opt));
+
+          if(selected) chip.classList.add("selected");
+          chip.textContent = opt;
+
+          chip.addEventListener("click", ()=>{
+            if(q.type === "single"){
+              answers[q.id] = (answers[q.id] === opt) ? "" : opt;
+            } else {
+              const arr = Array.isArray(answers[q.id]) ? [...answers[q.id]] : [];
+              const i = arr.indexOf(opt);
+              if(i >= 0) arr.splice(i,1);
+              else arr.push(opt);
+              answers[q.id] = arr;
+            }
+            render(); // rerender to update selected state + progress
+          });
+
+          opts.appendChild(chip);
+        });
+
+        wrap.appendChild(opts);
+
+        if(q.limitHint){
+          const hint = document.createElement("div");
+          hint.className = "hint";
+          hint.textContent = q.limitHint;
+          hint.style.marginTop = "10px";
+          wrap.appendChild(hint);
+        }
+
+      } else if(q.type === "text"){
+        const ta = document.createElement("textarea");
+        ta.className = "input";
+        ta.placeholder = q.placeholder || "";
+        ta.value = (typeof value === "string") ? value : "";
+        ta.addEventListener("input", ()=>{
+          answers[q.id] = ta.value;
+          updateTop();
+        });
+        wrap.appendChild(ta);
+      }
+
+      // Navigation
+      const nav = document.createElement("div");
+      nav.className = "nav";
+
+      const left = document.createElement("div");
+      left.style.display = "flex";
+      left.style.gap = "10px";
+      left.style.flexWrap = "wrap";
+
+      const btnPrev = document.createElement("button");
+      btnPrev.className = "ghost";
+      btnPrev.textContent = "⬅️ Précédent";
+      btnPrev.disabled = step === 0;
+      btnPrev.addEventListener("click", ()=>{ step = Math.max(0, step-1); render(); });
+
+      const btnNext = document.createElement("button");
+      btnNext.className = "primary";
+      btnNext.textContent = (step === QUESTIONS.length-1) ? "Terminer ✅" : "Suivant ➡️";
+      btnNext.addEventListener("click", ()=>{
+        if(step < QUESTIONS.length-1){
+          step++;
+          render();
+        } else {
+          // Finish: if not all answered, nudge; else show result
+          const count = answeredCount();
+          if(count !== QUESTIONS.length){
+            showToast("Il manque une réponse 😉");
+            // jump to first unanswered
+            const idx = QUESTIONS.findIndex(q=>{
+              const v = answers[q.id];
+              if(q.type === "text") return !(v && String(v).trim().length);
+              if(q.type === "multi") return !(Array.isArray(v) && v.length);
+              return !v;
+            });
+            if(idx >= 0){ step = idx; render(); }
+          } else {
+            showResult();
+          }
+        }
+      });
+
+      left.appendChild(btnPrev);
+      left.appendChild(btnNext);
+
+      const right = document.createElement("div");
+      right.className = "hint";
+      right.innerHTML = `Tip: tu peux utiliser <span class="kbd">→</span> / <span class="kbd">←</span>`;
+
+      nav.appendChild(left);
+      nav.appendChild(right);
+
+      wrap.appendChild(nav);
+
+      stage.innerHTML = "";
+      stage.appendChild(wrap);
+    }
+
+    function formatAnswer(q){
+      const v = answers[q.id];
+      if(q.type === "text"){
+        return (v && String(v).trim().length) ? String(v).trim() : "—";
+      }
+      if(q.type === "multi"){
+        return (Array.isArray(v) && v.length) ? v.join(", ") : "—";
+      }
+      return v ? v : "—";
+    }
+
+    function buildSummary(){
+      const lines = [];
+      lines.push("Résumé – Questionnaire Évelyne (42)");
+      lines.push("=================================");
+      lines.push(`Date: ${new Date().toLocaleDateString("fr-CA")}`);
+      lines.push("");
+      QUESTIONS.forEach((q,i)=>{
+        lines.push(`${i+1}. ${q.title}`);
+        lines.push(`   → ${formatAnswer(q)}`);
+        lines.push("");
+      });
+      lines.push("Note: Ceci est un résumé local (aucune donnée envoyée).");
+      return lines.join("\n");
+    }
+
+    function showResult(){
+      resultArea.value = buildSummary();
+      stage.style.display = "none";
+      resultBox.style.display = "block";
+      updateTop();
+      showToast("Résumé prêt ✅");
+    }
+
+    // --- Actions ---
+    btnReset.addEventListener("click", ()=>{
+      for(const q of QUESTIONS) delete answers[q.id];
+      step = 0;
+      render();
+      showToast("Reset fait ♻️");
+    });
+
+    btnLoadDemo.addEventListener("click", ()=>{
+      // Example answers
+      answers.fleurs = "Tulipes";
+      answers.couleurs = ["Blanc / crème", "Tons neutres / terre"];
+      answers.metal = "Or blanc";
+      answers.styleBijoux = "Discret et délicat";
+      answers.typeBijou = "Chaîne / collier";
+      answers.cadeauType = "Une expérience (resto, voyage, activité)";
+      answers.ambiance = "Romantique et doux";
+      answers.parfum = "Fraîches / propres";
+      answers.petitsPlaisirs = ["Bougie", "Mot écrit / attention personnalisée", "Petit souper maison"];
+      answers.bonus = "Un cadeau simple, mais pensé: on sentait que la personne me connaissait vraiment.";
+      render();
+      showToast("Exemple chargé ✨");
+    });
+
+    btnJumpResult.addEventListener("click", ()=>{
+      const count = answeredCount();
+      if(count === QUESTIONS.length) showResult();
+      else showToast("Finis les réponses avant 😉");
+    });
+
+    btnCopy.addEventListener("click", async ()=>{
+      try{
+        await navigator.clipboard.writeText(resultArea.value);
+        showToast("Copié ✅");
+      } catch(e){
+        // fallback
+        resultArea.select();
+        document.execCommand("copy");
+        showToast("Copié ✅");
+      }
+    });
+
+    btnDownload.addEventListener("click", ()=>{
+      const blob = new Blob([resultArea.value], {type:"text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "resume-questionnaire-evelyne.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Téléchargé ⬇️");
+    });
+
+    btnBackToQuiz.addEventListener("click", ()=>{
+      resultBox.style.display = "none";
+      stage.style.display = "block";
+      render();
+    });
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e)=>{
+      const isResult = resultBox.style.display === "block";
+      if(isResult){
+        if(e.key === "Escape"){
+          btnBackToQuiz.click();
+        }
+        return;
+      }
+      if(e.key === "ArrowLeft"){
+        if(step > 0){ step--; render(); }
+      } else if(e.key === "ArrowRight"){
+        if(step < QUESTIONS.length-1){ step++; render(); }
+      } else if(e.key === "Enter"){
+        // quick validate -> next (unless typing in textarea)
+        const active = document.activeElement;
+        if(active && active.tagName === "TEXTAREA") return;
+        // mimic next click
+        const nextBtn = stage.querySelector("button.primary");
+        if(nextBtn) nextBtn.click();
+      }
+    });
+
+    // First render
+    render();
+  </script>
+</body>
+</html>
